@@ -358,7 +358,7 @@ function Services() {
       {remove && (
         <ConfirmDialog
           title={`Delete ${remove.name}?`}
-          text={`It is removed from ${db.assignments.filter((a) => a.serviceId === remove.id).length} clients and from the public page. Loans are not affected.`}
+          text={`It is removed from ${db.assignments.filter((a) => a.serviceId === remove.id).length} clients. Loans are not affected.`}
           confirmLabel="Delete service"
           onClose={() => setRemove(undefined)}
           onConfirm={() => {
