@@ -60,7 +60,7 @@ function Login() {
       !next.startsWith("//") &&
       !next.startsWith("/login") &&
       (!needed || permissionsFor(user, snapshot.db.rolePermissions).has(needed));
-    void navigate({ to: open ? next : "/dashboard", replace: true });
+    void navigate({ to: open && next ? next : "/dashboard", replace: true });
   }, [user, snapshot, next, navigate]);
 
   const fill = (d: (typeof DEMO)[number]) => {
