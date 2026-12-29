@@ -101,8 +101,7 @@ export const MODULES: ModuleDef[] = [
 
 export const ALL_PERMISSIONS = MODULES.flatMap((m) => m.actions.map((a) => `${m.key}.${a.key}`));
 
-const of = (module: ModuleKey, actions: string) =>
-  actions.split(" ").map((a) => `${module}.${a}`);
+const of = (module: ModuleKey, actions: string) => actions.split(" ").map((a) => `${module}.${a}`);
 
 export const DEFAULT_ROLE_PERMISSIONS: Record<Role, string[]> = {
   "Super Admin": ALL_PERMISSIONS,
@@ -125,7 +124,11 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<Role, string[]> = {
     ...of("accounts", "view create edit delete"),
     ...of("reports", "view financial"),
   ],
-  Employee: [...of("clients", "view create"), ...of("emi", "view"), ...of("payments", "view create")],
+  Employee: [
+    ...of("clients", "view create"),
+    ...of("emi", "view"),
+    ...of("payments", "view create"),
+  ],
 };
 
 export function permissionsFor(user: Employee, roles: Record<Role, string[]>): Set<string> {

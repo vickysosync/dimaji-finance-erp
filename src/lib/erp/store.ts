@@ -239,7 +239,8 @@ function log(
 
 const replace = <T extends { id: string }>(rows: T[], row: T) =>
   rows.map((r) => (r.id === row.id ? row : r));
-const without = <T extends { id: string }>(rows: T[], id: string) => rows.filter((r) => r.id !== id);
+const without = <T extends { id: string }>(rows: T[], id: string) =>
+  rows.filter((r) => r.id !== id);
 const nameOf = (db: Db, clientId: string) =>
   db.clients.find((c) => c.id === clientId)?.name ?? clientId;
 
@@ -401,10 +402,16 @@ export function disburseLoan(id: string, d: Disbursal): boolean {
     db = { ...next, txns: [...next.txns, { ...row, id: txnId }] };
   }
   commit(
-    log(db, "loan", "Loan disbursed", `${id} for ${inr(loan.amount)}, ${nameOf(db, loan.clientId)}`, {
-      clientId: loan.clientId,
-      loanId: id,
-    }),
+    log(
+      db,
+      "loan",
+      "Loan disbursed",
+      `${id} for ${inr(loan.amount)}, ${nameOf(db, loan.clientId)}`,
+      {
+        clientId: loan.clientId,
+        loanId: id,
+      },
+    ),
   );
   return true;
 }
@@ -748,7 +755,9 @@ export function deleteEmployee(id: string): string | null {
   return null;
 }
 
-export function saveProfile(p: Pick<Employee, "name" | "mobile" | "address" | "photo" | "password">) {
+export function saveProfile(
+  p: Pick<Employee, "name" | "mobile" | "address" | "photo" | "password">,
+) {
   const s = getSnapshot();
   const me = currentUser(s);
   if (!me) return;

@@ -143,7 +143,9 @@ export function BarChart({
                   return (
                     <rect
                       key={s.name}
-                      x={mid(i) - (bar * series.length + 2 * (series.length - 1)) / 2 + k * (bar + 2)}
+                      x={
+                        mid(i) - (bar * series.length + 2 * (series.length - 1)) / 2 + k * (bar + 2)
+                      }
                       y={top}
                       width={bar}
                       height={Math.max(v === 0 ? 0 : 1.5, Math.abs(y(v) - y(0)))}

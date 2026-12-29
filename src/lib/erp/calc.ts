@@ -42,7 +42,13 @@ export interface ScheduleRow {
 
 type ScheduleInput = Pick<
   Loan,
-  "amount" | "rate" | "tenure" | "frequency" | "disbursementDate" | "firstEmiDate" | "applicationDate"
+  | "amount"
+  | "rate"
+  | "tenure"
+  | "frequency"
+  | "disbursementDate"
+  | "firstEmiDate"
+  | "applicationDate"
 >;
 
 /**
@@ -113,8 +119,7 @@ export function viewLoan(
       interest: row.interest,
       paid,
       remaining,
-      status:
-        remaining === 0 ? "Paid" : late ? "Overdue" : paid > 0 ? "Partially Paid" : "Pending",
+      status: remaining === 0 ? "Paid" : late ? "Overdue" : paid > 0 ? "Partially Paid" : "Pending",
     };
   });
   const sum = (f: (e: Emi) => number) => emis.reduce((t, e) => t + f(e), 0);

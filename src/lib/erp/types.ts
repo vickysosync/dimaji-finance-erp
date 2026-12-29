@@ -3,20 +3,11 @@ export type Role = (typeof ROLES)[number];
 
 export type ClientStatus = "Active" | "Inactive" | "Suspended";
 export type LoanStatus =
-  | "Pending"
-  | "Under Review"
-  | "Approved"
-  | "Rejected"
-  | "Active"
-  | "Completed";
+  "Pending" | "Under Review" | "Approved" | "Rejected" | "Active" | "Completed";
 export type Frequency = "Weekly" | "Fortnightly" | "Monthly" | "Quarterly";
 export type EmiStatus = "Paid" | "Pending" | "Partially Paid" | "Overdue";
 export type TxnType =
-  | "EMI Collection"
-  | "Loan Disbursement"
-  | "Processing Fee"
-  | "Income"
-  | "Expense";
+  "EMI Collection" | "Loan Disbursement" | "Processing Fee" | "Income" | "Expense";
 export type TxnStatus = "Success" | "Pending" | "Failed" | "Reversed";
 export type AccountName = "Cash" | "Bank";
 
@@ -210,14 +201,7 @@ export interface Employee {
 }
 
 export type ActivityKind =
-  | "client"
-  | "loan"
-  | "payment"
-  | "employee"
-  | "service"
-  | "document"
-  | "finance"
-  | "settings";
+  "client" | "loan" | "payment" | "employee" | "service" | "document" | "finance" | "settings";
 export interface Activity {
   id: string;
   at: string;

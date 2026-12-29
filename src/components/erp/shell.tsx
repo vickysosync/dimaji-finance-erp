@@ -86,7 +86,10 @@ function Navigation({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?
   const { can } = useErp();
   const path = usePath();
   return (
-    <nav aria-label="Modules" className="scroll-thin flex-1 overflow-x-hidden overflow-y-auto px-3 pb-4">
+    <nav
+      aria-label="Modules"
+      className="scroll-thin flex-1 overflow-x-hidden overflow-y-auto px-3 pb-4"
+    >
       {NAV.map((g) => {
         const items = g.items.filter((i) => allowed(i, can));
         if (items.length === 0) return null;
@@ -117,7 +120,10 @@ function Navigation({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?
                       : "text-sidebar-foreground hover:bg-sidebar-active/60 hover:text-primary-foreground",
                   )}
                 >
-                  <Icon name={item.icon} className={cn("size-[1.125rem]", active && "text-accent")} />
+                  <Icon
+                    name={item.icon}
+                    className={cn("size-[1.125rem]", active && "text-accent")}
+                  />
                   {!collapsed && item.label}
                 </Link>
               );
@@ -430,9 +436,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const path = usePath();
   const [drawer, setDrawer] = useState(false);
   const [searching, setSearching] = useState(false);
-  const [collapsed, setCollapsed] = useState(
-    () => localStorage.getItem(COLLAPSE_KEY) === "1",
-  );
+  const [collapsed, setCollapsed] = useState(() => localStorage.getItem(COLLAPSE_KEY) === "1");
   const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -494,7 +498,10 @@ export function Shell({ children }: { children: ReactNode }) {
 
       {drawer && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 animate-fade bg-primary/50" onClick={() => setDrawer(false)} />
+          <div
+            className="absolute inset-0 animate-fade bg-primary/50"
+            onClick={() => setDrawer(false)}
+          />
           <div
             ref={drawerRef}
             role="dialog"

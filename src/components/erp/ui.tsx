@@ -221,7 +221,11 @@ export function Stat({
   hint?: ReactNode;
   tone?: "success" | "danger" | "warning";
 }) {
-  const color = { success: "text-success-ink", danger: "text-danger-ink", warning: "text-warning-ink" };
+  const color = {
+    success: "text-success-ink",
+    danger: "text-danger-ink",
+    warning: "text-warning-ink",
+  };
   return (
     <div className="min-w-0 rounded-xl border bg-card p-4 shadow-card">
       <p className="text-[0.8125rem] text-muted-foreground">{label}</p>
@@ -298,7 +302,11 @@ export function Tabs<T extends string>({
   label: string;
 }) {
   return (
-    <div role="tablist" aria-label={label} className="scroll-thin flex gap-1 overflow-x-auto border-b">
+    <div
+      role="tablist"
+      aria-label={label}
+      className="scroll-thin flex gap-1 overflow-x-auto border-b"
+    >
       {tabs.map((t) => (
         <button
           key={t.key}
@@ -521,7 +529,12 @@ export function Select({
   const show = () => {
     if (disabled) return;
     setQuery("");
-    setActive(Math.max(0, options.findIndex((o) => o.value === value)));
+    setActive(
+      Math.max(
+        0,
+        options.findIndex((o) => o.value === value),
+      ),
+    );
     setOpen(true);
   };
   const choose = (o: Option | undefined) => {

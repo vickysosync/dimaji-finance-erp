@@ -10,189 +10,205 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AccountsRouteImport } from './routes/accounts'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as DocumentsRouteImport } from './routes/documents'
-import { Route as EmiRouteImport } from './routes/emi'
-import { Route as IncomeExpensesRouteImport } from './routes/income-expenses'
-import { Route as NotificationsRouteImport } from './routes/notifications'
-import { Route as PaymentsRouteImport } from './routes/payments'
-import { Route as ProfileRouteImport } from './routes/profile'
-import { Route as ReportsRouteImport } from './routes/reports'
-import { Route as ServicesRouteImport } from './routes/services'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as TransactionsRouteImport } from './routes/transactions'
-import { Route as ClientsIndexRouteImport } from './routes/clients.index'
-import { Route as ClientsClientIdRouteImport } from './routes/clients.$clientId'
-import { Route as EmployeesIndexRouteImport } from './routes/employees.index'
-import { Route as EmployeesEmployeeIdRouteImport } from './routes/employees.$employeeId'
-import { Route as LoansIndexRouteImport } from './routes/loans.index'
-import { Route as LoansLoanIdRouteImport } from './routes/loans.$loanId'
+import { Route as ErpRouteImport } from './routes/_erp'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as ErpAccountsRouteImport } from './routes/_erp.accounts'
+import { Route as ErpDashboardRouteImport } from './routes/_erp.dashboard'
+import { Route as ErpDocumentsRouteImport } from './routes/_erp.documents'
+import { Route as ErpEmiRouteImport } from './routes/_erp.emi'
+import { Route as ErpIncomeExpensesRouteImport } from './routes/_erp.income-expenses'
+import { Route as ErpNotificationsRouteImport } from './routes/_erp.notifications'
+import { Route as ErpPaymentsRouteImport } from './routes/_erp.payments'
+import { Route as ErpProfileRouteImport } from './routes/_erp.profile'
+import { Route as ErpReportsRouteImport } from './routes/_erp.reports'
+import { Route as ErpServicesRouteImport } from './routes/_erp.services'
+import { Route as ErpSettingsRouteImport } from './routes/_erp.settings'
+import { Route as ErpTransactionsRouteImport } from './routes/_erp.transactions'
+import { Route as ErpClientsIndexRouteImport } from './routes/_erp.clients.index'
+import { Route as ErpClientsClientIdRouteImport } from './routes/_erp.clients.$clientId'
+import { Route as ErpEmployeesIndexRouteImport } from './routes/_erp.employees.index'
+import { Route as ErpEmployeesEmployeeIdRouteImport } from './routes/_erp.employees.$employeeId'
+import { Route as ErpLoansIndexRouteImport } from './routes/_erp.loans.index'
+import { Route as ErpLoansLoanIdRouteImport } from './routes/_erp.loans.$loanId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AccountsRoute = AccountsRouteImport.update({
+const ErpRoute = ErpRouteImport.update({
+  id: '/_erp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ErpAccountsRoute = ErpAccountsRouteImport.update({
   id: '/accounts',
   path: '/accounts',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ErpRoute,
 } as any)
-const DashboardRoute = DashboardRouteImport.update({
+const ErpDashboardRoute = ErpDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ErpRoute,
 } as any)
-const DocumentsRoute = DocumentsRouteImport.update({
+const ErpDocumentsRoute = ErpDocumentsRouteImport.update({
   id: '/documents',
   path: '/documents',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ErpRoute,
 } as any)
-const EmiRoute = EmiRouteImport.update({
+const ErpEmiRoute = ErpEmiRouteImport.update({
   id: '/emi',
   path: '/emi',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ErpRoute,
 } as any)
-const IncomeExpensesRoute = IncomeExpensesRouteImport.update({
+const ErpIncomeExpensesRoute = ErpIncomeExpensesRouteImport.update({
   id: '/income-expenses',
   path: '/income-expenses',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ErpRoute,
 } as any)
-const NotificationsRoute = NotificationsRouteImport.update({
+const ErpNotificationsRoute = ErpNotificationsRouteImport.update({
   id: '/notifications',
   path: '/notifications',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ErpRoute,
 } as any)
-const PaymentsRoute = PaymentsRouteImport.update({
+const ErpPaymentsRoute = ErpPaymentsRouteImport.update({
   id: '/payments',
   path: '/payments',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ErpRoute,
 } as any)
-const ProfileRoute = ProfileRouteImport.update({
+const ErpProfileRoute = ErpProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ErpRoute,
 } as any)
-const ReportsRoute = ReportsRouteImport.update({
+const ErpReportsRoute = ErpReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ErpRoute,
 } as any)
-const ServicesRoute = ServicesRouteImport.update({
+const ErpServicesRoute = ErpServicesRouteImport.update({
   id: '/services',
   path: '/services',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ErpRoute,
 } as any)
-const SettingsRoute = SettingsRouteImport.update({
+const ErpSettingsRoute = ErpSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ErpRoute,
 } as any)
-const TransactionsRoute = TransactionsRouteImport.update({
+const ErpTransactionsRoute = ErpTransactionsRouteImport.update({
   id: '/transactions',
   path: '/transactions',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ErpRoute,
 } as any)
-const ClientsIndexRoute = ClientsIndexRouteImport.update({
+const ErpClientsIndexRoute = ErpClientsIndexRouteImport.update({
   id: '/clients/',
   path: '/clients/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ErpRoute,
 } as any)
-const ClientsClientIdRoute = ClientsClientIdRouteImport.update({
+const ErpClientsClientIdRoute = ErpClientsClientIdRouteImport.update({
   id: '/clients/$clientId',
   path: '/clients/$clientId',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ErpRoute,
 } as any)
-const EmployeesIndexRoute = EmployeesIndexRouteImport.update({
+const ErpEmployeesIndexRoute = ErpEmployeesIndexRouteImport.update({
   id: '/employees/',
   path: '/employees/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ErpRoute,
 } as any)
-const EmployeesEmployeeIdRoute = EmployeesEmployeeIdRouteImport.update({
+const ErpEmployeesEmployeeIdRoute = ErpEmployeesEmployeeIdRouteImport.update({
   id: '/employees/$employeeId',
   path: '/employees/$employeeId',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ErpRoute,
 } as any)
-const LoansIndexRoute = LoansIndexRouteImport.update({
+const ErpLoansIndexRoute = ErpLoansIndexRouteImport.update({
   id: '/loans/',
   path: '/loans/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ErpRoute,
 } as any)
-const LoansLoanIdRoute = LoansLoanIdRouteImport.update({
+const ErpLoansLoanIdRoute = ErpLoansLoanIdRouteImport.update({
   id: '/loans/$loanId',
   path: '/loans/$loanId',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => ErpRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/accounts': typeof AccountsRoute
-  '/dashboard': typeof DashboardRoute
-  '/documents': typeof DocumentsRoute
-  '/emi': typeof EmiRoute
-  '/income-expenses': typeof IncomeExpensesRoute
-  '/notifications': typeof NotificationsRoute
-  '/payments': typeof PaymentsRoute
-  '/profile': typeof ProfileRoute
-  '/reports': typeof ReportsRoute
-  '/services': typeof ServicesRoute
-  '/settings': typeof SettingsRoute
-  '/transactions': typeof TransactionsRoute
-  '/clients/$clientId': typeof ClientsClientIdRoute
-  '/employees/$employeeId': typeof EmployeesEmployeeIdRoute
-  '/loans/$loanId': typeof LoansLoanIdRoute
-  '/clients/': typeof ClientsIndexRoute
-  '/employees/': typeof EmployeesIndexRoute
-  '/loans/': typeof LoansIndexRoute
+  '/login': typeof LoginRoute
+  '/accounts': typeof ErpAccountsRoute
+  '/dashboard': typeof ErpDashboardRoute
+  '/documents': typeof ErpDocumentsRoute
+  '/emi': typeof ErpEmiRoute
+  '/income-expenses': typeof ErpIncomeExpensesRoute
+  '/notifications': typeof ErpNotificationsRoute
+  '/payments': typeof ErpPaymentsRoute
+  '/profile': typeof ErpProfileRoute
+  '/reports': typeof ErpReportsRoute
+  '/services': typeof ErpServicesRoute
+  '/settings': typeof ErpSettingsRoute
+  '/transactions': typeof ErpTransactionsRoute
+  '/clients/$clientId': typeof ErpClientsClientIdRoute
+  '/employees/$employeeId': typeof ErpEmployeesEmployeeIdRoute
+  '/loans/$loanId': typeof ErpLoansLoanIdRoute
+  '/clients/': typeof ErpClientsIndexRoute
+  '/employees/': typeof ErpEmployeesIndexRoute
+  '/loans/': typeof ErpLoansIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/accounts': typeof AccountsRoute
-  '/dashboard': typeof DashboardRoute
-  '/documents': typeof DocumentsRoute
-  '/emi': typeof EmiRoute
-  '/income-expenses': typeof IncomeExpensesRoute
-  '/notifications': typeof NotificationsRoute
-  '/payments': typeof PaymentsRoute
-  '/profile': typeof ProfileRoute
-  '/reports': typeof ReportsRoute
-  '/services': typeof ServicesRoute
-  '/settings': typeof SettingsRoute
-  '/transactions': typeof TransactionsRoute
-  '/clients/$clientId': typeof ClientsClientIdRoute
-  '/employees/$employeeId': typeof EmployeesEmployeeIdRoute
-  '/loans/$loanId': typeof LoansLoanIdRoute
-  '/clients': typeof ClientsIndexRoute
-  '/employees': typeof EmployeesIndexRoute
-  '/loans': typeof LoansIndexRoute
+  '/login': typeof LoginRoute
+  '/accounts': typeof ErpAccountsRoute
+  '/dashboard': typeof ErpDashboardRoute
+  '/documents': typeof ErpDocumentsRoute
+  '/emi': typeof ErpEmiRoute
+  '/income-expenses': typeof ErpIncomeExpensesRoute
+  '/notifications': typeof ErpNotificationsRoute
+  '/payments': typeof ErpPaymentsRoute
+  '/profile': typeof ErpProfileRoute
+  '/reports': typeof ErpReportsRoute
+  '/services': typeof ErpServicesRoute
+  '/settings': typeof ErpSettingsRoute
+  '/transactions': typeof ErpTransactionsRoute
+  '/clients/$clientId': typeof ErpClientsClientIdRoute
+  '/employees/$employeeId': typeof ErpEmployeesEmployeeIdRoute
+  '/loans/$loanId': typeof ErpLoansLoanIdRoute
+  '/clients': typeof ErpClientsIndexRoute
+  '/employees': typeof ErpEmployeesIndexRoute
+  '/loans': typeof ErpLoansIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/accounts': typeof AccountsRoute
-  '/dashboard': typeof DashboardRoute
-  '/documents': typeof DocumentsRoute
-  '/emi': typeof EmiRoute
-  '/income-expenses': typeof IncomeExpensesRoute
-  '/notifications': typeof NotificationsRoute
-  '/payments': typeof PaymentsRoute
-  '/profile': typeof ProfileRoute
-  '/reports': typeof ReportsRoute
-  '/services': typeof ServicesRoute
-  '/settings': typeof SettingsRoute
-  '/transactions': typeof TransactionsRoute
-  '/clients/$clientId': typeof ClientsClientIdRoute
-  '/employees/$employeeId': typeof EmployeesEmployeeIdRoute
-  '/loans/$loanId': typeof LoansLoanIdRoute
-  '/clients/': typeof ClientsIndexRoute
-  '/employees/': typeof EmployeesIndexRoute
-  '/loans/': typeof LoansIndexRoute
+  '/_erp': typeof ErpRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_erp/accounts': typeof ErpAccountsRoute
+  '/_erp/dashboard': typeof ErpDashboardRoute
+  '/_erp/documents': typeof ErpDocumentsRoute
+  '/_erp/emi': typeof ErpEmiRoute
+  '/_erp/income-expenses': typeof ErpIncomeExpensesRoute
+  '/_erp/notifications': typeof ErpNotificationsRoute
+  '/_erp/payments': typeof ErpPaymentsRoute
+  '/_erp/profile': typeof ErpProfileRoute
+  '/_erp/reports': typeof ErpReportsRoute
+  '/_erp/services': typeof ErpServicesRoute
+  '/_erp/settings': typeof ErpSettingsRoute
+  '/_erp/transactions': typeof ErpTransactionsRoute
+  '/_erp/clients/$clientId': typeof ErpClientsClientIdRoute
+  '/_erp/employees/$employeeId': typeof ErpEmployeesEmployeeIdRoute
+  '/_erp/loans/$loanId': typeof ErpLoansLoanIdRoute
+  '/_erp/clients/': typeof ErpClientsIndexRoute
+  '/_erp/employees/': typeof ErpEmployeesIndexRoute
+  '/_erp/loans/': typeof ErpLoansIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/login'
     | '/accounts'
     | '/dashboard'
     | '/documents'
@@ -214,6 +230,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/login'
     | '/accounts'
     | '/dashboard'
     | '/documents'
@@ -235,46 +252,32 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/accounts'
-    | '/dashboard'
-    | '/documents'
-    | '/emi'
-    | '/income-expenses'
-    | '/notifications'
-    | '/payments'
-    | '/profile'
-    | '/reports'
-    | '/services'
-    | '/settings'
-    | '/transactions'
-    | '/clients/$clientId'
-    | '/employees/$employeeId'
-    | '/loans/$loanId'
-    | '/clients/'
-    | '/employees/'
-    | '/loans/'
+    | '/_erp'
+    | '/login'
+    | '/_erp/accounts'
+    | '/_erp/dashboard'
+    | '/_erp/documents'
+    | '/_erp/emi'
+    | '/_erp/income-expenses'
+    | '/_erp/notifications'
+    | '/_erp/payments'
+    | '/_erp/profile'
+    | '/_erp/reports'
+    | '/_erp/services'
+    | '/_erp/settings'
+    | '/_erp/transactions'
+    | '/_erp/clients/$clientId'
+    | '/_erp/employees/$employeeId'
+    | '/_erp/loans/$loanId'
+    | '/_erp/clients/'
+    | '/_erp/employees/'
+    | '/_erp/loans/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AccountsRoute: typeof AccountsRoute
-  DashboardRoute: typeof DashboardRoute
-  DocumentsRoute: typeof DocumentsRoute
-  EmiRoute: typeof EmiRoute
-  IncomeExpensesRoute: typeof IncomeExpensesRoute
-  NotificationsRoute: typeof NotificationsRoute
-  PaymentsRoute: typeof PaymentsRoute
-  ProfileRoute: typeof ProfileRoute
-  ReportsRoute: typeof ReportsRoute
-  ServicesRoute: typeof ServicesRoute
-  SettingsRoute: typeof SettingsRoute
-  TransactionsRoute: typeof TransactionsRoute
-  ClientsClientIdRoute: typeof ClientsClientIdRoute
-  EmployeesEmployeeIdRoute: typeof EmployeesEmployeeIdRoute
-  LoansLoanIdRoute: typeof LoansLoanIdRoute
-  ClientsIndexRoute: typeof ClientsIndexRoute
-  EmployeesIndexRoute: typeof EmployeesIndexRoute
-  LoansIndexRoute: typeof LoansIndexRoute
+  ErpRoute: typeof ErpRouteWithChildren
+  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -286,155 +289,197 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/accounts': {
-      id: '/accounts'
+    '/_erp': {
+      id: '/_erp'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ErpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_erp/accounts': {
+      id: '/_erp/accounts'
       path: '/accounts'
       fullPath: '/accounts'
-      preLoaderRoute: typeof AccountsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ErpAccountsRouteImport
+      parentRoute: typeof ErpRoute
     }
-    '/dashboard': {
-      id: '/dashboard'
+    '/_erp/dashboard': {
+      id: '/_erp/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ErpDashboardRouteImport
+      parentRoute: typeof ErpRoute
     }
-    '/documents': {
-      id: '/documents'
+    '/_erp/documents': {
+      id: '/_erp/documents'
       path: '/documents'
       fullPath: '/documents'
-      preLoaderRoute: typeof DocumentsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ErpDocumentsRouteImport
+      parentRoute: typeof ErpRoute
     }
-    '/emi': {
-      id: '/emi'
+    '/_erp/emi': {
+      id: '/_erp/emi'
       path: '/emi'
       fullPath: '/emi'
-      preLoaderRoute: typeof EmiRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ErpEmiRouteImport
+      parentRoute: typeof ErpRoute
     }
-    '/income-expenses': {
-      id: '/income-expenses'
+    '/_erp/income-expenses': {
+      id: '/_erp/income-expenses'
       path: '/income-expenses'
       fullPath: '/income-expenses'
-      preLoaderRoute: typeof IncomeExpensesRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ErpIncomeExpensesRouteImport
+      parentRoute: typeof ErpRoute
     }
-    '/notifications': {
-      id: '/notifications'
+    '/_erp/notifications': {
+      id: '/_erp/notifications'
       path: '/notifications'
       fullPath: '/notifications'
-      preLoaderRoute: typeof NotificationsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ErpNotificationsRouteImport
+      parentRoute: typeof ErpRoute
     }
-    '/payments': {
-      id: '/payments'
+    '/_erp/payments': {
+      id: '/_erp/payments'
       path: '/payments'
       fullPath: '/payments'
-      preLoaderRoute: typeof PaymentsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ErpPaymentsRouteImport
+      parentRoute: typeof ErpRoute
     }
-    '/profile': {
-      id: '/profile'
+    '/_erp/profile': {
+      id: '/_erp/profile'
       path: '/profile'
       fullPath: '/profile'
-      preLoaderRoute: typeof ProfileRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ErpProfileRouteImport
+      parentRoute: typeof ErpRoute
     }
-    '/reports': {
-      id: '/reports'
+    '/_erp/reports': {
+      id: '/_erp/reports'
       path: '/reports'
       fullPath: '/reports'
-      preLoaderRoute: typeof ReportsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ErpReportsRouteImport
+      parentRoute: typeof ErpRoute
     }
-    '/services': {
-      id: '/services'
+    '/_erp/services': {
+      id: '/_erp/services'
       path: '/services'
       fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ErpServicesRouteImport
+      parentRoute: typeof ErpRoute
     }
-    '/settings': {
-      id: '/settings'
+    '/_erp/settings': {
+      id: '/_erp/settings'
       path: '/settings'
       fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ErpSettingsRouteImport
+      parentRoute: typeof ErpRoute
     }
-    '/transactions': {
-      id: '/transactions'
+    '/_erp/transactions': {
+      id: '/_erp/transactions'
       path: '/transactions'
       fullPath: '/transactions'
-      preLoaderRoute: typeof TransactionsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ErpTransactionsRouteImport
+      parentRoute: typeof ErpRoute
     }
-    '/clients/': {
-      id: '/clients/'
+    '/_erp/clients/': {
+      id: '/_erp/clients/'
       path: '/clients'
       fullPath: '/clients/'
-      preLoaderRoute: typeof ClientsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ErpClientsIndexRouteImport
+      parentRoute: typeof ErpRoute
     }
-    '/clients/$clientId': {
-      id: '/clients/$clientId'
+    '/_erp/clients/$clientId': {
+      id: '/_erp/clients/$clientId'
       path: '/clients/$clientId'
       fullPath: '/clients/$clientId'
-      preLoaderRoute: typeof ClientsClientIdRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ErpClientsClientIdRouteImport
+      parentRoute: typeof ErpRoute
     }
-    '/employees/': {
-      id: '/employees/'
+    '/_erp/employees/': {
+      id: '/_erp/employees/'
       path: '/employees'
       fullPath: '/employees/'
-      preLoaderRoute: typeof EmployeesIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ErpEmployeesIndexRouteImport
+      parentRoute: typeof ErpRoute
     }
-    '/employees/$employeeId': {
-      id: '/employees/$employeeId'
+    '/_erp/employees/$employeeId': {
+      id: '/_erp/employees/$employeeId'
       path: '/employees/$employeeId'
       fullPath: '/employees/$employeeId'
-      preLoaderRoute: typeof EmployeesEmployeeIdRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ErpEmployeesEmployeeIdRouteImport
+      parentRoute: typeof ErpRoute
     }
-    '/loans/': {
-      id: '/loans/'
+    '/_erp/loans/': {
+      id: '/_erp/loans/'
       path: '/loans'
       fullPath: '/loans/'
-      preLoaderRoute: typeof LoansIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ErpLoansIndexRouteImport
+      parentRoute: typeof ErpRoute
     }
-    '/loans/$loanId': {
-      id: '/loans/$loanId'
+    '/_erp/loans/$loanId': {
+      id: '/_erp/loans/$loanId'
       path: '/loans/$loanId'
       fullPath: '/loans/$loanId'
-      preLoaderRoute: typeof LoansLoanIdRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof ErpLoansLoanIdRouteImport
+      parentRoute: typeof ErpRoute
     }
   }
 }
 
+interface ErpRouteChildren {
+  ErpAccountsRoute: typeof ErpAccountsRoute
+  ErpDashboardRoute: typeof ErpDashboardRoute
+  ErpDocumentsRoute: typeof ErpDocumentsRoute
+  ErpEmiRoute: typeof ErpEmiRoute
+  ErpIncomeExpensesRoute: typeof ErpIncomeExpensesRoute
+  ErpNotificationsRoute: typeof ErpNotificationsRoute
+  ErpPaymentsRoute: typeof ErpPaymentsRoute
+  ErpProfileRoute: typeof ErpProfileRoute
+  ErpReportsRoute: typeof ErpReportsRoute
+  ErpServicesRoute: typeof ErpServicesRoute
+  ErpSettingsRoute: typeof ErpSettingsRoute
+  ErpTransactionsRoute: typeof ErpTransactionsRoute
+  ErpClientsClientIdRoute: typeof ErpClientsClientIdRoute
+  ErpEmployeesEmployeeIdRoute: typeof ErpEmployeesEmployeeIdRoute
+  ErpLoansLoanIdRoute: typeof ErpLoansLoanIdRoute
+  ErpClientsIndexRoute: typeof ErpClientsIndexRoute
+  ErpEmployeesIndexRoute: typeof ErpEmployeesIndexRoute
+  ErpLoansIndexRoute: typeof ErpLoansIndexRoute
+}
+
+const ErpRouteChildren: ErpRouteChildren = {
+  ErpAccountsRoute: ErpAccountsRoute,
+  ErpDashboardRoute: ErpDashboardRoute,
+  ErpDocumentsRoute: ErpDocumentsRoute,
+  ErpEmiRoute: ErpEmiRoute,
+  ErpIncomeExpensesRoute: ErpIncomeExpensesRoute,
+  ErpNotificationsRoute: ErpNotificationsRoute,
+  ErpPaymentsRoute: ErpPaymentsRoute,
+  ErpProfileRoute: ErpProfileRoute,
+  ErpReportsRoute: ErpReportsRoute,
+  ErpServicesRoute: ErpServicesRoute,
+  ErpSettingsRoute: ErpSettingsRoute,
+  ErpTransactionsRoute: ErpTransactionsRoute,
+  ErpClientsClientIdRoute: ErpClientsClientIdRoute,
+  ErpEmployeesEmployeeIdRoute: ErpEmployeesEmployeeIdRoute,
+  ErpLoansLoanIdRoute: ErpLoansLoanIdRoute,
+  ErpClientsIndexRoute: ErpClientsIndexRoute,
+  ErpEmployeesIndexRoute: ErpEmployeesIndexRoute,
+  ErpLoansIndexRoute: ErpLoansIndexRoute,
+}
+
+const ErpRouteWithChildren = ErpRoute._addFileChildren(ErpRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AccountsRoute: AccountsRoute,
-  DashboardRoute: DashboardRoute,
-  DocumentsRoute: DocumentsRoute,
-  EmiRoute: EmiRoute,
-  IncomeExpensesRoute: IncomeExpensesRoute,
-  NotificationsRoute: NotificationsRoute,
-  PaymentsRoute: PaymentsRoute,
-  ProfileRoute: ProfileRoute,
-  ReportsRoute: ReportsRoute,
-  ServicesRoute: ServicesRoute,
-  SettingsRoute: SettingsRoute,
-  TransactionsRoute: TransactionsRoute,
-  ClientsClientIdRoute: ClientsClientIdRoute,
-  EmployeesEmployeeIdRoute: EmployeesEmployeeIdRoute,
-  LoansLoanIdRoute: LoansLoanIdRoute,
-  ClientsIndexRoute: ClientsIndexRoute,
-  EmployeesIndexRoute: EmployeesIndexRoute,
-  LoansIndexRoute: LoansIndexRoute,
+  ErpRoute: ErpRouteWithChildren,
+  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

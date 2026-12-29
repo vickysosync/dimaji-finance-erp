@@ -99,14 +99,18 @@ export function Receipt({ txn, settings, client, loan, emi, receivedBy }: Receip
     ["Payment method", txn.method],
     ["Reference number", txn.reference || "—"],
     ...(emi ? ([["Balance on this EMI", inr(emi.remaining)]] as [string, string][]) : []),
-    ...(loan ? ([["Loan balance after dues paid", inr(loan.outstanding)]] as [string, string][]) : []),
+    ...(loan
+      ? ([["Loan balance after dues paid", inr(loan.outstanding)]] as [string, string][])
+      : []),
     ...(txn.notes ? ([["Notes", txn.notes]] as [string, string][]) : []),
   ];
   return (
     <article className="mx-auto max-w-xl bg-card text-sm">
       <Letterhead settings={settings}>
         <div className="shrink-0 text-right">
-          <p className="text-sm font-semibold">{outgoing ? "Payment voucher" : "Payment receipt"}</p>
+          <p className="text-sm font-semibold">
+            {outgoing ? "Payment voucher" : "Payment receipt"}
+          </p>
           <p className="text-xs text-muted-foreground tabular-nums">{txn.id}</p>
         </div>
       </Letterhead>

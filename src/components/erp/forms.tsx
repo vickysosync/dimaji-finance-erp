@@ -187,29 +187,142 @@ export function ClientForm({
         </div>
       </div>
       <FormSection title="Personal information">
-        <TextField label="Full name" required value={v.name} onChange={set("name")} error={errors["name"]} />
-        <TextField label="Father's / Husband's name" required value={v.guardian} onChange={set("guardian")} error={errors["guardian"]} />
-        <TextField label="Mobile number" required type="tel" value={v.mobile} onChange={set("mobile")} error={errors["mobile"]} maxLength={14} />
-        <TextField label="Alternate mobile number" type="tel" value={v.altMobile} onChange={set("altMobile")} error={errors["altMobile"]} maxLength={14} />
-        <TextField label="Email" type="email" value={v.email} onChange={set("email")} error={errors["email"]} />
-        <TextField label="Date of birth" required type="date" value={v.dob} onChange={set("dob")} error={errors["dob"]} max={todayIso()} />
-        <SelectField label="Gender" required value={v.gender} onChange={set("gender")} options={toOptions(GENDERS)} error={errors["gender"]} />
-        <TextField label="Occupation" required value={v.occupation} onChange={set("occupation")} error={errors["occupation"]} />
-        <TextField label="Monthly income (₹)" required inputMode="numeric" value={v.income} onChange={set("income")} error={errors["income"]} />
+        <TextField
+          label="Full name"
+          required
+          value={v.name}
+          onChange={set("name")}
+          error={errors["name"]}
+        />
+        <TextField
+          label="Father's / Husband's name"
+          required
+          value={v.guardian}
+          onChange={set("guardian")}
+          error={errors["guardian"]}
+        />
+        <TextField
+          label="Mobile number"
+          required
+          type="tel"
+          value={v.mobile}
+          onChange={set("mobile")}
+          error={errors["mobile"]}
+          maxLength={14}
+        />
+        <TextField
+          label="Alternate mobile number"
+          type="tel"
+          value={v.altMobile}
+          onChange={set("altMobile")}
+          error={errors["altMobile"]}
+          maxLength={14}
+        />
+        <TextField
+          label="Email"
+          type="email"
+          value={v.email}
+          onChange={set("email")}
+          error={errors["email"]}
+        />
+        <TextField
+          label="Date of birth"
+          required
+          type="date"
+          value={v.dob}
+          onChange={set("dob")}
+          error={errors["dob"]}
+          max={todayIso()}
+        />
+        <SelectField
+          label="Gender"
+          required
+          value={v.gender}
+          onChange={set("gender")}
+          options={toOptions(GENDERS)}
+          error={errors["gender"]}
+        />
+        <TextField
+          label="Occupation"
+          required
+          value={v.occupation}
+          onChange={set("occupation")}
+          error={errors["occupation"]}
+        />
+        <TextField
+          label="Monthly income (₹)"
+          required
+          inputMode="numeric"
+          value={v.income}
+          onChange={set("income")}
+          error={errors["income"]}
+        />
       </FormSection>
       <FormSection title="Address">
-        <TextField label="Address" required multiline className="sm:col-span-2" value={v.address} onChange={set("address")} error={errors["address"]} />
-        <TextField label="City" required value={v.city} onChange={set("city")} error={errors["city"]} />
+        <TextField
+          label="Address"
+          required
+          multiline
+          className="sm:col-span-2"
+          value={v.address}
+          onChange={set("address")}
+          error={errors["address"]}
+        />
+        <TextField
+          label="City"
+          required
+          value={v.city}
+          onChange={set("city")}
+          error={errors["city"]}
+        />
         <TextField label="District" value={v.district} onChange={set("district")} />
         <TextField label="State" value={v.state} onChange={set("state")} />
-        <TextField label="PIN code" required inputMode="numeric" maxLength={6} value={v.pin} onChange={set("pin")} error={errors["pin"]} />
+        <TextField
+          label="PIN code"
+          required
+          inputMode="numeric"
+          maxLength={6}
+          value={v.pin}
+          onChange={set("pin")}
+          error={errors["pin"]}
+        />
       </FormSection>
       <FormSection title="Identity and registration">
-        <SelectField label="Identity document" value={v.idType} onChange={set("idType")} options={toOptions(ID_TYPES)} />
-        <TextField label="Document number" required value={v.idNumber} onChange={set("idNumber")} error={errors["idNumber"]} hint="In this demo, enter only the last 4 digits." />
-        <TextField label="Registration date" required type="date" value={v.regDate} onChange={set("regDate")} error={errors["regDate"]} max={todayIso()} />
-        <SelectField label="Client status" value={v.status} onChange={set("status")} options={toOptions(["Active", "Inactive", "Suspended"])} />
-        <SelectField label="Assigned to" value={v.assignedTo} onChange={set("assignedTo")} options={staff.map((e) => ({ value: e.id, label: e.name, hint: e.designation }))} />
+        <SelectField
+          label="Identity document"
+          value={v.idType}
+          onChange={set("idType")}
+          options={toOptions(ID_TYPES)}
+        />
+        <TextField
+          label="Document number"
+          required
+          value={v.idNumber}
+          onChange={set("idNumber")}
+          error={errors["idNumber"]}
+          hint="In this demo, enter only the last 4 digits."
+        />
+        <TextField
+          label="Registration date"
+          required
+          type="date"
+          value={v.regDate}
+          onChange={set("regDate")}
+          error={errors["regDate"]}
+          max={todayIso()}
+        />
+        <SelectField
+          label="Client status"
+          value={v.status}
+          onChange={set("status")}
+          options={toOptions(["Active", "Inactive", "Suspended"])}
+        />
+        <SelectField
+          label="Assigned to"
+          value={v.assignedTo}
+          onChange={set("assignedTo")}
+          options={staff.map((e) => ({ value: e.id, label: e.name, hint: e.designation }))}
+        />
       </FormSection>
     </FormModal>
   );
@@ -327,8 +440,23 @@ export function LoanForm({
         </div>
       )}
       <FormSection title="Applicant and terms">
-        <SelectField label="Client name" required value={v.clientId} onChange={set("clientId")} options={clients} placeholder="Choose a client" error={errors["clientId"]} disabled={locked} />
-        <TextField label="Client ID" value={v.clientId} onChange={() => {}} disabled placeholder="Filled in automatically" />
+        <SelectField
+          label="Client name"
+          required
+          value={v.clientId}
+          onChange={set("clientId")}
+          options={clients}
+          placeholder="Choose a client"
+          error={errors["clientId"]}
+          disabled={locked}
+        />
+        <TextField
+          label="Client ID"
+          value={v.clientId}
+          onChange={() => {}}
+          disabled
+          placeholder="Filled in automatically"
+        />
         <SelectField
           label="Loan type"
           required
@@ -356,10 +484,41 @@ export function LoanForm({
           error={errors["amount"]}
           disabled={locked}
         />
-        <TextField label="Interest rate (% per year)" required inputMode="decimal" value={v.rate} onChange={set("rate")} error={errors["rate"]} disabled={locked} hint="Charged on the reducing balance." />
-        <TextField label="Tenure (months)" required inputMode="numeric" value={v.tenure} onChange={set("tenure")} error={errors["tenure"]} disabled={locked} />
-        <SelectField label="EMI frequency" value={v.frequency} onChange={set("frequency")} options={toOptions(FREQUENCIES)} disabled={locked} />
-        <TextField label="Processing fee (₹)" inputMode="numeric" value={v.fee} onChange={set("fee")} error={errors["fee"]} disabled={locked} hint={`Suggested at ${s.processingFeePct}% of the loan.`} />
+        <TextField
+          label="Interest rate (% per year)"
+          required
+          inputMode="decimal"
+          value={v.rate}
+          onChange={set("rate")}
+          error={errors["rate"]}
+          disabled={locked}
+          hint="Charged on the reducing balance."
+        />
+        <TextField
+          label="Tenure (months)"
+          required
+          inputMode="numeric"
+          value={v.tenure}
+          onChange={set("tenure")}
+          error={errors["tenure"]}
+          disabled={locked}
+        />
+        <SelectField
+          label="EMI frequency"
+          value={v.frequency}
+          onChange={set("frequency")}
+          options={toOptions(FREQUENCIES)}
+          disabled={locked}
+        />
+        <TextField
+          label="Processing fee (₹)"
+          inputMode="numeric"
+          value={v.fee}
+          onChange={set("fee")}
+          error={errors["fee"]}
+          disabled={locked}
+          hint={`Suggested at ${s.processingFeePct}% of the loan.`}
+        />
       </FormSection>
       {terms.length > 0 && (
         <div className="mb-6 grid grid-cols-2 gap-4 rounded-xl bg-muted px-4 py-3.5 sm:grid-cols-4">
@@ -379,20 +538,78 @@ export function LoanForm({
         </div>
       )}
       <FormSection title="Dates and status">
-        <TextField label="Application date" required type="date" value={v.applicationDate} onChange={set("applicationDate")} error={errors["applicationDate"]} disabled={locked} max={todayIso()} />
+        <TextField
+          label="Application date"
+          required
+          type="date"
+          value={v.applicationDate}
+          onChange={set("applicationDate")}
+          error={errors["applicationDate"]}
+          disabled={locked}
+          max={todayIso()}
+        />
         {canSetStatus ? (
-          <SelectField label="Loan status" value={v.status} onChange={set("status")} options={toOptions(["Pending", "Under Review"])} />
+          <SelectField
+            label="Loan status"
+            value={v.status}
+            onChange={set("status")}
+            options={toOptions(["Pending", "Under Review"])}
+          />
         ) : (
-          <TextField label="Loan status" value={v.status} onChange={() => {}} disabled hint="Changed from the loan page." />
+          <TextField
+            label="Loan status"
+            value={v.status}
+            onChange={() => {}}
+            disabled
+            hint="Changed from the loan page."
+          />
         )}
-        <TextField label="Approval date" value={loan?.approvalDate ? fmtDate(loan.approvalDate) : ""} onChange={() => {}} disabled placeholder="Set on approval" />
-        <TextField label="Disbursement date" value={loan?.disbursementDate ? fmtDate(loan.disbursementDate) : ""} onChange={() => {}} disabled placeholder="Set on disbursal" />
-        <TextField label="Loan purpose" required multiline className="sm:col-span-2" value={v.purpose} onChange={set("purpose")} error={errors["purpose"]} />
+        <TextField
+          label="Approval date"
+          value={loan?.approvalDate ? fmtDate(loan.approvalDate) : ""}
+          onChange={() => {}}
+          disabled
+          placeholder="Set on approval"
+        />
+        <TextField
+          label="Disbursement date"
+          value={loan?.disbursementDate ? fmtDate(loan.disbursementDate) : ""}
+          onChange={() => {}}
+          disabled
+          placeholder="Set on disbursal"
+        />
+        <TextField
+          label="Loan purpose"
+          required
+          multiline
+          className="sm:col-span-2"
+          value={v.purpose}
+          onChange={set("purpose")}
+          error={errors["purpose"]}
+        />
       </FormSection>
       <FormSection title="Guarantor">
-        <TextField label="Guarantor name" required value={v.guarantorName} onChange={set("guarantorName")} error={errors["guarantorName"]} />
-        <TextField label="Guarantor mobile" required type="tel" maxLength={14} value={v.guarantorMobile} onChange={set("guarantorMobile")} error={errors["guarantorMobile"]} />
-        <TextField label="Relation to client" value={v.guarantorRelation} onChange={set("guarantorRelation")} />
+        <TextField
+          label="Guarantor name"
+          required
+          value={v.guarantorName}
+          onChange={set("guarantorName")}
+          error={errors["guarantorName"]}
+        />
+        <TextField
+          label="Guarantor mobile"
+          required
+          type="tel"
+          maxLength={14}
+          value={v.guarantorMobile}
+          onChange={set("guarantorMobile")}
+          error={errors["guarantorMobile"]}
+        />
+        <TextField
+          label="Relation to client"
+          value={v.guarantorRelation}
+          onChange={set("guarantorRelation")}
+        />
       </FormSection>
     </FormModal>
   );
@@ -428,14 +645,32 @@ export function DisburseForm({ loan, onClose }: { loan: LoanView; onClose: () =>
       }}
     >
       <FormGrid>
-        <TextField label="Disbursement date" required type="date" value={v.date} max={todayIso()} error={errors["date"]}
+        <TextField
+          label="Disbursement date"
+          required
+          type="date"
+          value={v.date}
+          max={todayIso()}
+          error={errors["date"]}
           onChange={(date) => {
             set("date")(date);
             if (date) set("firstEmiDate")(nextDueDate(date, loan.frequency, 1));
           }}
         />
-        <TextField label="First EMI date" required type="date" value={v.firstEmiDate} onChange={set("firstEmiDate")} error={errors["firstEmiDate"]} />
-        <SelectField label="Paid through" value={v.method} onChange={set("method")} options={toOptions(db.settings.paymentMethods)} />
+        <TextField
+          label="First EMI date"
+          required
+          type="date"
+          value={v.firstEmiDate}
+          onChange={set("firstEmiDate")}
+          error={errors["firstEmiDate"]}
+        />
+        <SelectField
+          label="Paid through"
+          value={v.method}
+          onChange={set("method")}
+          options={toOptions(db.settings.paymentMethods)}
+        />
         <TextField label="Transaction reference" value={v.reference} onChange={set("reference")} />
       </FormGrid>
       <div className="mt-5">
@@ -481,7 +716,11 @@ export function EntryForm({
           ["category", v.category !== "", "Choose a category."],
           ["amount", isAmount(v.amount), "Enter the amount in rupees."],
           ["date", v.date !== "" && v.date <= todayIso(), "Use today or an earlier date."],
-          ["party", v.party.trim() !== "", kind === "Income" ? "Enter who paid." : "Enter who was paid."],
+          [
+            "party",
+            v.party.trim() !== "",
+            kind === "Income" ? "Enter who paid." : "Enter who was paid.",
+          ],
         ]);
         if (!ok) return;
         if (saveEntry({ ...v, id: entry?.id ?? "", kind, amount: Number(v.amount), attachment })) {
@@ -491,12 +730,53 @@ export function EntryForm({
       }}
     >
       <FormGrid>
-        <SelectField label="Category" required value={v.category} onChange={set("category")} options={toOptions(kind === "Income" ? INCOME_CATEGORIES : EXPENSE_CATEGORIES)} error={errors["category"]} />
-        <TextField label="Amount (₹)" required inputMode="numeric" value={v.amount} onChange={set("amount")} error={errors["amount"]} />
-        <TextField label="Date" required type="date" max={todayIso()} value={v.date} onChange={set("date")} error={errors["date"]} />
-        <SelectField label="Payment method" value={v.method} onChange={set("method")} options={toOptions(db.settings.paymentMethods)} hint="Cash affects the cash balance; all others the bank." />
-        <TextField label={kind === "Income" ? "Received from" : "Paid to"} required value={v.party} onChange={set("party")} error={errors["party"]} className="sm:col-span-2" />
-        <TextField label="Description" multiline value={v.description} onChange={set("description")} className="sm:col-span-2" />
+        <SelectField
+          label="Category"
+          required
+          value={v.category}
+          onChange={set("category")}
+          options={toOptions(kind === "Income" ? INCOME_CATEGORIES : EXPENSE_CATEGORIES)}
+          error={errors["category"]}
+        />
+        <TextField
+          label="Amount (₹)"
+          required
+          inputMode="numeric"
+          value={v.amount}
+          onChange={set("amount")}
+          error={errors["amount"]}
+        />
+        <TextField
+          label="Date"
+          required
+          type="date"
+          max={todayIso()}
+          value={v.date}
+          onChange={set("date")}
+          error={errors["date"]}
+        />
+        <SelectField
+          label="Payment method"
+          value={v.method}
+          onChange={set("method")}
+          options={toOptions(db.settings.paymentMethods)}
+          hint="Cash affects the cash balance; all others the bank."
+        />
+        <TextField
+          label={kind === "Income" ? "Received from" : "Paid to"}
+          required
+          value={v.party}
+          onChange={set("party")}
+          error={errors["party"]}
+          className="sm:col-span-2"
+        />
+        <TextField
+          label="Description"
+          multiline
+          value={v.description}
+          onChange={set("description")}
+          className="sm:col-span-2"
+        />
       </FormGrid>
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <FileButton
@@ -508,7 +788,11 @@ export function EntryForm({
         {attachment && (
           <span className="text-sm">
             {attachment.name} ({attachment.sizeKb} KB){" "}
-            <button type="button" className="ml-1 text-danger-ink underline" onClick={() => setAttachment(null)}>
+            <button
+              type="button"
+              className="ml-1 text-danger-ink underline"
+              onClick={() => setAttachment(null)}
+            >
               Remove
             </button>
           </span>
@@ -582,10 +866,36 @@ export function AssignmentForm({
             .map((s) => ({ value: s.id, label: s.name }))}
           error={errors["serviceId"]}
         />
-        <SelectField label="Client" required value={v.clientId} onChange={set("clientId")} options={clients} placeholder="Choose a client" error={errors["clientId"]} />
-        <TextField label="Date" required type="date" value={v.date} onChange={set("date")} error={errors["date"]} />
-        <SelectField label="Status" value={v.status} onChange={set("status")} options={toOptions(ASSIGNMENT_STATUSES)} />
-        <TextField label="Notes" multiline className="sm:col-span-2" value={v.notes} onChange={set("notes")} />
+        <SelectField
+          label="Client"
+          required
+          value={v.clientId}
+          onChange={set("clientId")}
+          options={clients}
+          placeholder="Choose a client"
+          error={errors["clientId"]}
+        />
+        <TextField
+          label="Date"
+          required
+          type="date"
+          value={v.date}
+          onChange={set("date")}
+          error={errors["date"]}
+        />
+        <SelectField
+          label="Status"
+          value={v.status}
+          onChange={set("status")}
+          options={toOptions(ASSIGNMENT_STATUSES)}
+        />
+        <TextField
+          label="Notes"
+          multiline
+          className="sm:col-span-2"
+          value={v.notes}
+          onChange={set("notes")}
+        />
       </FormGrid>
     </FormModal>
   );
@@ -636,7 +946,11 @@ export function DocumentForm({
           ["file", file !== null, "Choose a file."],
           ["title", v.title.trim() !== "", "Enter a title."],
           ["category", v.category !== "", "Choose a category."],
-          ["clientId", v.clientId !== "" || v.loanId !== "", "Link the document to a client or a loan."],
+          [
+            "clientId",
+            v.clientId !== "" || v.loanId !== "",
+            "Link the document to a client or a loan.",
+          ],
         ]);
         if (!ok || !file) return;
         const saved = addDocument({
@@ -671,12 +985,28 @@ export function DocumentForm({
         ) : (
           <p className="text-sm text-muted-foreground">PDF, picture or office file</p>
         )}
-        <FileButton label={file ? "Choose another file" : "Choose file"} onFile={(x) => void pick(x)} />
+        <FileButton
+          label={file ? "Choose another file" : "Choose file"}
+          onFile={(x) => void pick(x)}
+        />
         {errors["file"] && <p className="text-xs text-danger-ink">{errors["file"]}</p>}
       </div>
       <FormGrid>
-        <TextField label="Document title" required value={v.title} onChange={set("title")} error={errors["title"]} />
-        <SelectField label="Category" required value={v.category} onChange={set("category")} options={toOptions(DOCUMENT_CATEGORIES)} error={errors["category"]} />
+        <TextField
+          label="Document title"
+          required
+          value={v.title}
+          onChange={set("title")}
+          error={errors["title"]}
+        />
+        <SelectField
+          label="Category"
+          required
+          value={v.category}
+          onChange={set("category")}
+          options={toOptions(DOCUMENT_CATEGORIES)}
+          error={errors["category"]}
+        />
         <SelectField
           label="Client"
           value={v.clientId}
@@ -694,7 +1024,11 @@ export function DocumentForm({
           onChange={set("loanId")}
           options={[
             { value: "", label: "Not linked to a loan" },
-            ...loans.map((l) => ({ value: l.id, label: l.id, hint: `${l.clientName} · ${l.type}` })),
+            ...loans.map((l) => ({
+              value: l.id,
+              label: l.id,
+              hint: `${l.clientName} · ${l.type}`,
+            })),
           ]}
         />
       </FormGrid>
@@ -819,17 +1153,77 @@ export function EmployeeForm({
       onSubmit={submit}
     >
       <FormSection title="Contact">
-        <TextField label="Full name" required value={v.name} onChange={set("name")} error={errors["name"]} />
-        <TextField label="Mobile number" required type="tel" maxLength={14} value={v.mobile} onChange={set("mobile")} error={errors["mobile"]} />
-        <TextField label="Email" required type="email" value={v.email} onChange={set("email")} error={errors["email"]} hint="Used to log in to the demo." />
-        <TextField label="Demo password" required value={v.password} onChange={set("password")} error={errors["password"]} hint="Stored in this browser. Do not use a real password." />
-        <TextField label="Address" multiline className="sm:col-span-2" value={v.address} onChange={set("address")} />
+        <TextField
+          label="Full name"
+          required
+          value={v.name}
+          onChange={set("name")}
+          error={errors["name"]}
+        />
+        <TextField
+          label="Mobile number"
+          required
+          type="tel"
+          maxLength={14}
+          value={v.mobile}
+          onChange={set("mobile")}
+          error={errors["mobile"]}
+        />
+        <TextField
+          label="Email"
+          required
+          type="email"
+          value={v.email}
+          onChange={set("email")}
+          error={errors["email"]}
+          hint="Used to log in to the demo."
+        />
+        <TextField
+          label="Demo password"
+          required
+          value={v.password}
+          onChange={set("password")}
+          error={errors["password"]}
+          hint="Stored in this browser. Do not use a real password."
+        />
+        <TextField
+          label="Address"
+          multiline
+          className="sm:col-span-2"
+          value={v.address}
+          onChange={set("address")}
+        />
       </FormSection>
       <FormSection title="Position">
-        <TextField label="Joining date" required type="date" value={v.joiningDate} onChange={set("joiningDate")} error={errors["joiningDate"]} />
-        <SelectField label="Department" required value={v.department} onChange={set("department")} options={toOptions(DEPARTMENTS)} error={errors["department"]} />
-        <TextField label="Designation" required value={v.designation} onChange={set("designation")} error={errors["designation"]} />
-        <SelectField label="Role" value={v.role} onChange={set("role")} options={toOptions(roles)} />
+        <TextField
+          label="Joining date"
+          required
+          type="date"
+          value={v.joiningDate}
+          onChange={set("joiningDate")}
+          error={errors["joiningDate"]}
+        />
+        <SelectField
+          label="Department"
+          required
+          value={v.department}
+          onChange={set("department")}
+          options={toOptions(DEPARTMENTS)}
+          error={errors["department"]}
+        />
+        <TextField
+          label="Designation"
+          required
+          value={v.designation}
+          onChange={set("designation")}
+          error={errors["designation"]}
+        />
+        <SelectField
+          label="Role"
+          value={v.role}
+          onChange={set("role")}
+          options={toOptions(roles)}
+        />
         <SelectField
           label="Reports to"
           value={v.reportsTo}
@@ -842,7 +1236,12 @@ export function EmployeeForm({
           ]}
           hint="Managers see the clients of people who report to them."
         />
-        <SelectField label="Status" value={v.status} onChange={set("status")} options={toOptions(["Active", "Inactive"])} />
+        <SelectField
+          label="Status"
+          value={v.status}
+          onChange={set("status")}
+          options={toOptions(["Active", "Inactive"])}
+        />
       </FormSection>
       {can("employees.permissions") && role !== "Super Admin" && (
         <fieldset>
